@@ -1,0 +1,5 @@
+__pycache__/
+.ipynb_checkpoints/
+data/raw/_api_pages/
+*.pyc
+data/onion_lasalgaon_raw.csv

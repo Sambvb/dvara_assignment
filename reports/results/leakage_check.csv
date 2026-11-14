@@ -1,0 +1,7 @@
+cutoff,rows_compared,rows_that_differ,differing_dates,features_changed,PASS,expected_exception
+2020-04-15,797,0,-,none,True,False
+2021-10-04,1342,0,-,none,True,False
+2023-12-10,2137,0,-,none,True,False
+2025-06-30,2707,0,-,none,True,False
+2026-09-15,3146,0,-,none,True,False
+2022-11-10,1744,1,2022-11-10,"lag_0, roll_mean_7, roll_std_7 ...",False,True

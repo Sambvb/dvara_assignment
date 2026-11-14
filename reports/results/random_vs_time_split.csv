@@ -1,0 +1,5 @@
+setup,MAE,RMSE,MAPE_%,n_test,vs_random_split
+Random 80/20 (shuffled),188.2,329.87,9.13,3840.0,1.0
+Random blocks + 30-day embargo,279.28,441.06,13.84,3938.0,1.48
+Chronological 80/20,289.16,420.28,12.61,3924.0,1.54
+Rolling-origin backtest (Step 5A),200.75,322.78,10.55,199.0,1.07
