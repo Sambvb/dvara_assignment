@@ -3,7 +3,7 @@
 In this project I forecast the daily **modal price of onion at Lasalgaon APMC** (Nashik, Maharashtra) 14 days ahead. Lasalgaon is Asia's largest onion market. I used Agmarknet data from Jan 2019 to Nov 2026.
 
 📑 **[INDEX.pdf](INDEX.pdf)** lists every file in this submission with a direct link to each one.
-📄 **[One-page summary (PDF)](reports/one_page_summary.pdf)** · **[Write-up](reports/writeup.md)** · **[Notebook](notebooks/onion_forecast.ipynb)**
+📄 **[Write-up (one page, PDF)](reports/write_up.pdf)** · **[Detailed write-up](reports/write_up_detailed.md)** · **[Notebook](notebooks/onion_forecast.ipynb)**
 
 ![Two-week forecast vs most recent actuals](reports/figures/fig05_forecast_vs_actuals.png)
 
@@ -27,7 +27,7 @@ In this project I forecast the daily **modal price of onion at Lasalgaon APMC** 
 | Random 4-week blocks + 30-day embargo | 279 |
 | Chronological 80/20 | 289 |
 
-A shuffled split makes the model look **about 35% better** than it really is. When I added a 30-day embargo, most of that advantage disappeared, which tells me the cause is leakage through neighbouring days. I explain this in detail in the [write-up](reports/writeup.md).
+A shuffled split makes the model look **about 35% better** than it really is. When I added a 30-day embargo, most of that advantage disappeared, which tells me the cause is leakage through neighbouring days. I explain this in detail in the [write-up](reports/write_up_detailed.md).
 
 ## What I focused on
 
@@ -44,7 +44,7 @@ INDEX.pdf            clickable index of everything in this submission
 data/raw/            raw API dump, never edited (datagov_onion_lasalgaon.csv)
 data/processed/      cleaned daily series, with every cleaning flag kept as a column
 notebooks/           the full analysis, executed, with all outputs
-reports/             one-page summary, write-up, figures, result tables, HTML copy of the notebook
+reports/             write-up (one page), detailed write-up, figures, result tables, HTML copy of the notebook
 src/fetch_data.py    download from data.gov.in (paging, rate-limit back-off, resumable cache)
 src/data.py          audit of the raw data and the cleaning rules
 src/features.py      features for a direct 14-horizon forecast
@@ -52,7 +52,7 @@ src/leakage_check.py automated test: deleting the future must not change any pas
 src/models.py        Naive, Seasonal naive, SARIMAX + Fourier, Prophet, XGBoost (direct)
 src/evaluate.py      rolling-origin backtest, intervals, random vs time-ordered splits
 src/plots.py         all figures
-src/make_summary_pdf.py  builds the one-page summary and the index
+src/make_summary_pdf.py  builds the write-up PDF and the index
 run_all.py           runs the whole pipeline end to end
 ```
 

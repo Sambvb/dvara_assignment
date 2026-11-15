@@ -1,6 +1,6 @@
 """Builds the two PDFs of my submission:
 
-    reports/one_page_summary.pdf   one-page summary of the whole project
+    reports/write_up.pdf           one-page write-up of the whole project
     INDEX.pdf                      index of every file, with a link to each
 
 Run from the repo root:  python src/make_summary_pdf.py
@@ -17,7 +17,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parents[1]
-SUMMARY = ROOT / "reports" / "one_page_summary.pdf"
+SUMMARY = ROOT / "reports" / "write_up.pdf"
 INDEX = ROOT / "INDEX.pdf"
 FIG = ROOT / "reports" / "figures" / "fig05_forecast_vs_actuals.png"
 REPO = "https://github.com/Sambvb/dvara_assignment"
@@ -129,15 +129,15 @@ def new_doc(path, title, top=9):
                              topMargin=top * mm, bottomMargin=8 * mm, title=title)
 
 
-# ---------------------------------------------------------------- one-page summary
+# ---------------------------------------------------------------- one-page write-up
 def build_summary():
-    doc = new_doc(SUMMARY, "Forecasting the Lasalgaon onion price - one-page summary")
+    doc = new_doc(SUMMARY, "Forecasting the Lasalgaon onion price - write-up")
     W = doc.width
     gap = 4 * mm
     half = (W - gap) / 2
     s = [title_band(
         "Forecasting the Lasalgaon Onion Price, Two Weeks Ahead",
-        f"One-page summary  |  Data: <b>Agmarknet (data.gov.in)</b> variety-wise daily prices, "
+        f"Write-up  |  Data: <b>Agmarknet (data.gov.in)</b> variety-wise daily prices, "
         f"<b>Lasalgaon APMC, Nashik</b>, Jan 2019 to Nov 2026  |  Target: daily modal price in {RS}/quintal, 14 days ahead",
         W), Spacer(1, 3)]
 
@@ -251,7 +251,7 @@ def build_summary():
 
     # 4. plot
     s += [section("4.  My two-week forecast against the latest actuals", W), Spacer(1, 2)]
-    img_w = 0.58 * W
+    img_w = 0.52 * W
     img = Image(str(FIG), width=img_w, height=img_w * 715 / 1642)
     side = bullets([
         b("Forecast made on 21 Oct 2026") + ", compared with actuals for 22 Oct to 4 Nov 2026 (grey band).",
@@ -273,6 +273,8 @@ def build_summary():
         "None of my models beats " + hi("naive") + " on pooled MAE in this shock-driven market, and I report that as it is.",
         "I picked " + hi("SARIMAX") + ": it wins 52% of forecasts and its intervals are well calibrated.",
         "A " + hi("random split") + " overstates accuracy by about 35%; only " + hi("time-ordered") + " validation reflects real use.",
+        b("With more time") + ", I would add supply-side data (daily arrivals at Lasalgaon and nearby markets, rainfall and "
+        "stock levels), because every big forecast miss was a supply or policy shock that price history only shows after it happens.",
     ])
     doc.build(s)
     print(f"wrote {SUMMARY}")
@@ -291,16 +293,16 @@ def build_index():
         "This is my submission for Task 1. I forecast the daily " + b("modal price of onion at Lasalgaon APMC") +
         " (Nashik), Asia's largest onion market, " + b("14 days ahead") + ", using Agmarknet data from Jan 2019 to "
         "Nov 2026. I listed everything I submitted below, with a link to each file. The "
-        + b("one-page summary") + " gives the whole project at a glance; the " + b("notebook") + " has every detail.",
+        + b("write-up") + " covers the whole project on one page; the " + b("notebook") + " has every detail.",
         ParagraphStyle("intro", parent=body, fontSize=8.4, leading=11)))
     s.append(Spacer(1, 7))
 
     groups = [
-        ("Summary and write-up", [
-            ("One-page summary", "The whole project on one page: data issues, features, models, results, forecast",
-             gh("reports/one_page_summary.pdf")),
-            ("Write-up", "Longer write-up: data issues, features, validation gap, what I would do with more time",
-             gh("reports/writeup.md")),
+        ("Write-up and overview", [
+            ("Write-up", "The whole project on one page: data issues, features, validation results and the gap, what I would do with more time",
+             gh("reports/write_up.pdf")),
+            ("Detailed write-up", "Longer version of the write-up, with more detail on each decision",
+             gh("reports/write_up_detailed.md")),
             ("README", "Overview of the project and the main results", gh("README.md")),
         ]),
         ("Full analysis", [
