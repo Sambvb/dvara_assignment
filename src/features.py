@@ -1,7 +1,7 @@
 """
-Step 3 - feature engineering for a DIRECT multi-horizon forecast.
+Feature engineering for a DIRECT multi-horizon forecast.
 
-Setup: at a forecast origin t (end of a market day) we predict the modal price
+Setup: at a forecast origin t (end of a market day) I predict the modal price
 on t+1 ... t+14. One model per horizon h. Every feature is computed from data
 up to and including t; the only things known about t+h are calendar facts.
 

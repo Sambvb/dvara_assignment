@@ -14,9 +14,9 @@ Things discovered while building this (they matter for the analysis):
   * The market was RENAMED when Agmarknet migrated to "Agmarknet 2.0":
       "Lasalgaon"         -> records up to 2025-11-03
       "APMC Lasalgaon "   -> records from 2026-08-01 (note the trailing space)
-    so we pull both names and keep the raw name in the `Market` column.
+    so I pull both names and keep the raw name in the `Market` column.
   * The public demo key returns at most 10 records per call and is
-    rate-limited (HTTP 429). We therefore page newest-first, stop once we are
+    rate-limited (HTTP 429). I therefore page newest-first, stop once I am
     past the study window, cache every page on disk (so a crash can resume),
     and back off politely on 429.
 

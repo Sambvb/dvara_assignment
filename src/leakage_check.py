@@ -3,7 +3,7 @@ Automated leakage test for the whole pipeline (cleaning + features).
 
 Idea: if nothing peeks at the future, then deleting every raw record after a
 cutoff date must leave every cleaned value and every feature ON OR BEFORE the
-cutoff exactly unchanged. We run raw -> clean -> features on (a) all data and
+cutoff exactly unchanged. I run raw -> clean -> features on (a) all data and
 (b) data truncated at several cutoffs, and compare.
 
 A centred rolling mean, linear interpolation, a scaler fitted on the full

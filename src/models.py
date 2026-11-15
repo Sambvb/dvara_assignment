@@ -1,5 +1,5 @@
 """
-Step 4 - one baseline and three model families behind a single interface:
+One baseline and three model families behind a single interface:
 
     model.forecast(daily, origin) -> np.ndarray of 14 log-price forecasts for
                                      origin+1 ... origin+14 (calendar days)
@@ -124,7 +124,7 @@ XGB_PARAMS = dict(n_estimators=400, learning_rate=0.03, max_depth=4, min_child_w
                   random_state=C.SEED)
 # Two loss functions are compared on the DEVELOPMENT year only (never on the test year):
 #   squared error  - the default; chases the mean, so a few crisis weeks dominate training
-#   absolute error - matches the MAE we are judged on; chases the median, robust to shocks
+#   absolute error - matches the MAE I report; chases the median, robust to shocks
 XGB_LOSSES = {"L2 (squared)": "reg:squarederror", "L1 (absolute)": "reg:absoluteerror"}
 
 

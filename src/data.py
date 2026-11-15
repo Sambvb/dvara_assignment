@@ -1,5 +1,5 @@
 """
-Step 1 (audit) and Step 2 (cleaning) for the Lasalgaon onion series.
+Auditing and cleaning the Lasalgaon onion series.
 
 Design rule for every cleaning step: it may only use information that was
 available on that day (same-day or past values). That keeps cleaning
@@ -33,7 +33,7 @@ def load_raw(path=C.RAW_FILE) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------- #
-# Step 1 - audit (describe, change nothing)
+# Audit (describe, change nothing)
 # --------------------------------------------------------------------------- #
 def _runs(mask: pd.Series) -> pd.DataFrame:
     """Start/end/length of consecutive True runs in a boolean series."""
@@ -125,7 +125,7 @@ def audit(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
 
 
 # --------------------------------------------------------------------------- #
-# Step 2 - cleaning
+# Cleaning
 # --------------------------------------------------------------------------- #
 def clean(df: pd.DataFrame, end: str | None = None) -> pd.DataFrame:
     """
@@ -139,7 +139,7 @@ def clean(df: pd.DataFrame, end: str | None = None) -> pd.DataFrame:
       a) Exact duplicate rows -> dropped. They carry no information.
       b) Several rows on one day (grades / re-uploads) -> MEDIAN of the modal prices.
          Not `first()` (arbitrary order) and not `mean()` (one bad entry drags it).
-         With no arrival quantities published we cannot volume-weight.
+         With no arrival quantities published I cannot volume-weight.
       c) min > max -> swap (an obvious entry transposition). A modal outside
          [min, max] is kept but flagged; it is used in the spike rule below.
       d) Spikes -> flagged with a TRAILING Hampel filter on log price (30 calendar days,

@@ -1,11 +1,11 @@
 """
-Step 5 - evaluation.
+Evaluation.
 
 A. Rolling-origin backtest (respects time): 26 origins, every 14 days, over the
    last 52 weeks of the continuous series. At each origin every model trains on
    the past only and forecasts the next 14 days. Scored on real trading days only.
 B. Random 80/20 split of the XGBoost training rows (shuffled), same model,
-   same features - the setup the task asks us to contrast.
+   same features - the setup the task asks me to contrast.
    Plus two controls that isolate *why* B looks better:
    - chronological 80/20 (same rows, same 80/20 ratio, no shuffling)
    - blocked random split with a 30-day embargo (random, but no near-neighbours)
@@ -78,7 +78,7 @@ def add_ensemble(bt: pd.DataFrame, members, name: str, weights: dict | None = No
 
 def inverse_mae_weights(bt: pd.DataFrame, members) -> dict:
     """Forecast-combination weights proportional to 1/MAE (Bates & Granger 1969
-    use 1/MSE; 1/MAE matches our metric and is less swayed by single shocks)."""
+    use 1/MSE; 1/MAE matches my metric and is less swayed by single shocks)."""
     s = bt[bt["observed"] & bt["model"].isin(members)]
     mae = s.assign(ae=(s["pred"] - s["actual"]).abs()).groupby("model")["ae"].mean()
     inv = 1 / mae
@@ -109,7 +109,7 @@ def by_horizon(bt: pd.DataFrame) -> pd.DataFrame:
 
 def residual_quantiles(bt: pd.DataFrame, level: float = C.INTERVAL) -> pd.DataFrame:
     """Empirical prediction-interval offsets per model and horizon, in log space,
-    taken from backtest errors (honest: it is how wrong we actually were)."""
+    taken from backtest errors (honest: it is how wrong the model actually was)."""
     s = bt[bt["observed"]].copy()
     s["res"] = s["actual_log"] - s["pred_log"]
     lo, hi = (1 - level) / 2, 1 - (1 - level) / 2
