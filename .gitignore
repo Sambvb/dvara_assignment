@@ -3,3 +3,6 @@ __pycache__/
 data/raw/_api_pages/
 *.pyc
 data/onion_lasalgaon_raw.csv
+
+# Office temporary lock files
+~$*
